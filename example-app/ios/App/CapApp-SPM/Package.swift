@@ -14,8 +14,7 @@ let package = Package(
         .package(name: "capacitor-ios", path: "../../../node_modules/@capacitor/ios"),
         .package(name: "CapacitorCamera", path: "../../../node_modules/.bun/@capacitor+camera@9.0.0+2e013bd82127cb03/node_modules/@capacitor/camera"),
         .package(name: "CapacitorSplashScreen", path: "../../../node_modules/.bun/@capacitor+splash-screen@9.0.2+2e013bd82127cb03/node_modules/@capacitor/splash-screen"),
-        .package(name: "CapgoCapacitorWebviewGuardian", path: "../../../node_modules/.bun/@capgo+capacitor-webview-guardian@file+..+3a7ef322fa77d354/node_modules/@capgo/capacitor-webview-guardian"),
-        .package(name: "CapgoCapacitorUpdater", path: "../../../node_modules/.bun/@capgo+capacitor-updater@8.54.2+2e013bd82127cb03/node_modules/@capgo/capacitor-updater")
+        .package(name: "CapgoCapacitorWebviewGuardian", path: "../../../node_modules/.bun/@capgo+capacitor-webview-guardian@file+..+3a7ef322fa77d354/node_modules/@capgo/capacitor-webview-guardian")
     ],
     targets: [
         .target(
@@ -24,8 +23,7 @@ let package = Package(
                 .product(name: "Capacitor", package: "capacitor-ios"),
                 .product(name: "CapacitorCamera", package: "CapacitorCamera"),
                 .product(name: "CapacitorSplashScreen", package: "CapacitorSplashScreen"),
-                .product(name: "CapgoCapacitorWebviewGuardian", package: "CapgoCapacitorWebviewGuardian"),
-                .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater")
+                .product(name: "CapgoCapacitorWebviewGuardian", package: "CapgoCapacitorWebviewGuardian")
             ]
         )
     ]
