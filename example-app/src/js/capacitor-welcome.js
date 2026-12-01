@@ -1,7 +1,10 @@
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Capacitor } from '@capacitor/core';
 import { WebviewGuardian } from '@capgo/capacitor-webview-guardian';
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async () => undefined,
+};
 
 const capgoIconUrl = new URL('../../assets/capgo-icon.png', import.meta.url).href;
 
