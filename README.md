@@ -42,6 +42,7 @@ Keep your Capacitor app alive after the OS kills its WebView while the app is in
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
+| v9.\*.\*       | v9.\*.\* (beta)         | Prerelease |
 | v8.\*.\*       | v8.\*.\*                | ✅          |
 | v7.\*.\*       | v7.\*.\*                | On demand  |
 | v6.\*.\*       | v6.\*.\*                | ❌          |
