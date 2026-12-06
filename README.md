@@ -202,9 +202,11 @@ getPluginVersion() => Promise<{ version: string; }>
 
 Get the native Capacitor plugin version.
 
+On web, resolves with `{ version: 'web' }`.
+
 **Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
 
-**Since:** 9.0.0
+**Since:** 9.1.0
 
 --------------------
 
