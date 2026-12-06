@@ -109,6 +109,7 @@ WebviewGuardian.addListener('webviewRestarted', ({ reason }) => {
 * [`getState()`](#getstate)
 * [`checkNow(...)`](#checknow)
 * [`addListener('foreground' | 'webviewHealthy' | 'webviewCrashed' | 'webviewRestarted', ...)`](#addlistenerforeground--webviewhealthy--webviewcrashed--webviewrestarted-)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -189,6 +190,29 @@ addListener(eventName: 'foreground' | 'webviewHealthy' | 'webviewCrashed' | 'web
 | **`listenerFunc`** | <code>(event: <a href="#guardianstate">GuardianState</a>) =&gt; void</code>             |
 
 **Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+On web, resolves with `{ version: 'web' }`.
+
+On a native binary built before this method existed (9.1.0), the call rejects with
+code `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.
+A binary without this plugin also rejects with `UNIMPLEMENTED`, so check
+`Capacitor.isPluginAvailable('WebviewGuardian')` first: when it returns `false`, the
+binary has no plugin version and every WebviewGuardian method fails.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.1.0
 
 --------------------
 

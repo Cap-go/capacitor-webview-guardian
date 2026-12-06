@@ -10,8 +10,11 @@ public class WebviewGuardianPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "startMonitoring", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopMonitoring", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "checkNow", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "getState", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "getState", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+
+    private let pluginVersion: String = "9.0.0"
 
     private var monitoringOptions = MonitoringOptions()
     private var monitoringEnabled = false
@@ -69,6 +72,10 @@ public class WebviewGuardianPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func checkNow(_ call: CAPPluginCall) {
         performHealthCheck(reason: call.getString("reason") ?? "manual", completion: call)
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 
     // MARK: - Observers
