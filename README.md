@@ -109,6 +109,7 @@ WebviewGuardian.addListener('webviewRestarted', ({ reason }) => {
 * [`getState()`](#getstate)
 * [`checkNow(...)`](#checknow)
 * [`addListener('foreground' | 'webviewHealthy' | 'webviewCrashed' | 'webviewRestarted', ...)`](#addlistenerforeground--webviewhealthy--webviewcrashed--webviewrestarted-)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -189,6 +190,21 @@ addListener(eventName: 'foreground' | 'webviewHealthy' | 'webviewCrashed' | 'web
 | **`listenerFunc`** | <code>(event: <a href="#guardianstate">GuardianState</a>) =&gt; void</code>             |
 
 **Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 

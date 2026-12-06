@@ -24,6 +24,7 @@ public class WebviewGuardianPlugin extends Plugin {
         return sdf;
     });
 
+    private final String pluginVersion = "9.0.0";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private MonitoringOptions options = new MonitoringOptions();
     private boolean monitoring = false;
@@ -72,6 +73,17 @@ public class WebviewGuardianPlugin extends Plugin {
     public void checkNow(PluginCall call) {
         String reason = call.getString("reason", "manual");
         performHealthCheck(reason, call);
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 
     private void scheduleHealthCheck(String reason) {

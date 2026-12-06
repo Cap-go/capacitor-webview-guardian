@@ -97,4 +97,12 @@ export interface WebviewGuardianPlugin {
     eventName: 'foreground' | 'webviewHealthy' | 'webviewCrashed' | 'webviewRestarted',
     listenerFunc: (event: GuardianEvent) => void,
   ): Promise<PluginListenerHandle>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }

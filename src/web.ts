@@ -24,4 +24,8 @@ export class WebviewGuardianWeb extends WebPlugin implements WebviewGuardianPlug
   async checkNow(_options?: CheckNowOptions): Promise<CheckResult> {
     throw this.unimplemented('WebviewGuardian is only available on native platforms.');
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }
