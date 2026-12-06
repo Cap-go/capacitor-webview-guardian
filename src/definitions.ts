@@ -105,6 +105,9 @@ export interface WebviewGuardianPlugin {
    *
    * On a native binary built before this method existed (9.1.0), the call rejects with
    * code `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.
+   * A binary without this plugin also rejects with `UNIMPLEMENTED`, so check
+   * `Capacitor.isPluginAvailable('WebviewGuardian')` first: when it returns `false`, the
+   * binary has no plugin version and every WebviewGuardian method fails.
    *
    * @returns Promise that resolves with the plugin version
    * @since 9.1.0
