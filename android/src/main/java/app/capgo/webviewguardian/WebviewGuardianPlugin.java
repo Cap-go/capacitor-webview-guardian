@@ -24,7 +24,7 @@ public class WebviewGuardianPlugin extends Plugin {
         return sdf;
     });
 
-    private final String pluginVersion = "9.1.0";
+    private final String pluginVersion = "9.1.1";
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private MonitoringOptions options = new MonitoringOptions();
     private boolean monitoring = false;
