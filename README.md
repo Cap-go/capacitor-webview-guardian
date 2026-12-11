@@ -102,6 +102,16 @@ WebviewGuardian.addListener('webviewRestarted', ({ reason }) => {
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-webview-crash`](https://github.com/Cap-go/capacitor-webview-crash) ([docs](https://capgo.app/docs/plugins/webview-crash/)) — Detects WebView render-process crashes, persists crash metadata (`getPendingCrashInfo`), and supports controlled native WebView restarts (`restartWebView`). Pair with `capacitor-webview-guardian` (background kills) and `capacitor-webview-version-checker` (outdated Android WebView engines).
+- [`@capgo/capacitor-webview-version-checker`](https://github.com/Cap-go/capacitor-webview-version-checker) ([docs](https://capgo.app/docs/plugins/webview-version-checker/)) — Checks Android System WebView version against minimum requirements and presents native update prompts to Google Play. Prevents compatibility crashes from old Android WebViews before they happen.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`startMonitoring(...)`](#startmonitoring)
